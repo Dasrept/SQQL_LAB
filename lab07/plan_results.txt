@@ -1,0 +1,111 @@
+                                                                  QUERY PLAN
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=4618.94..4619.22 rows=112 width=51) (actual time=66.679..66.702 rows=109.00 loops=1)
+   Sort Key: price
+   Sort Method: quicksort  Memory: 32kB
+   Buffers: shared read=3355 written=3
+   ->  Bitmap Heap Scan on products  (cost=75.37..4615.13 rows=112 width=51) (actual time=1.488..66.485 rows=109.00 loops=1)
+         Recheck Cond: (category_id = 5)
+         Filter: ((price >= '1000'::numeric) AND (price < '1100'::numeric))
+         Rows Removed by Filter: 4058
+         Heap Blocks: exact=3341
+         Buffers: shared read=3355 written=3
+         ->  Bitmap Index Scan on products_category_idx  (cost=0.00..75.34 rows=4140 width=0) (actual time=0.577..0.577 rows=8444.00 loops=1)
+               Index Cond: (category_id = 5)
+               Index Searches: 1
+               Buffers: shared read=14 written=1
+ Planning:
+   Buffers: shared hit=37 read=26 dirtied=2 written=2
+ Planning Time: 4.366 ms
+ Execution Time: 66.835 ms
+(18 rows)
+
+                                                                QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1485.88..1485.92 rows=13 width=51) (actual time=31.130..31.132 rows=14.00 loops=1)
+   Sort Key: price
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared read=1040 written=1
+   ->  Bitmap Heap Scan on products  (cost=12.17..1485.64 rows=13 width=51) (actual time=14.529..31.095 rows=14.00 loops=1)
+         Recheck Cond: (seller_id = 25)
+         Filter: (is_active AND (price >= '1000'::numeric) AND (price < '1100'::numeric))
+         Rows Removed by Filter: 486
+         Heap Blocks: exact=1038
+         Buffers: shared read=1040 written=1
+         ->  Bitmap Index Scan on products_seller_idx  (cost=0.00..12.17 rows=517 width=0) (actual time=0.120..0.120 rows=1038.00 loops=1)
+               Index Cond: (seller_id = 25)
+               Index Searches: 1
+               Buffers: shared read=2
+ Planning:
+   Buffers: shared hit=3 read=3 dirtied=1
+ Planning Time: 0.135 ms
+ Execution Time: 31.146 ms
+(18 rows)
+
+                                                 QUERY PLAN
+------------------------------------------------------------------------------------------------------------
+ Seq Scan on products  (cost=0.00..4980.00 rows=5 width=45) (actual time=44.732..95.516 rows=25.00 loops=1)
+   Filter: (attributes @> '{"lab6_probe": "rare"}'::jsonb)
+   Rows Removed by Filter: 49975
+   Buffers: shared hit=11 read=4344
+ Planning:
+   Buffers: shared read=3 dirtied=1
+ Planning Time: 0.117 ms
+ Execution Time: 95.538 ms
+(8 rows)
+
+                                                                   QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=378.78..379.04 rows=105 width=51) (actual time=6.591..6.597 rows=109.00 loops=1)
+   Sort Key: price
+   Sort Method: quicksort  Memory: 32kB
+   Buffers: shared read=59 written=3
+   ->  Bitmap Heap Scan on products  (cost=5.63..375.25 rows=105 width=51) (actual time=5.488..6.552 rows=109.00 loops=1)
+         Recheck Cond: ((category_id = 5) AND (price >= '1000'::numeric) AND (price < '1100'::numeric))
+         Heap Blocks: exact=56
+         Buffers: shared read=59 written=3
+         ->  Bitmap Index Scan on products_category_price_idx  (cost=0.00..5.60 rows=105 width=0) (actual time=0.048..0.049 rows=109.00 loops=1)
+               Index Cond: ((category_id = 5) AND (price >= '1000'::numeric) AND (price < '1100'::numeric))
+               Index Searches: 1
+               Buffers: shared read=3
+ Planning:
+   Buffers: shared hit=32 read=2
+ Planning Time: 1.335 ms
+ Execution Time: 6.615 ms
+(16 rows)
+
+                                                                     QUERY PLAN
+----------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=50.98..51.01 rows=12 width=51) (actual time=0.384..0.384 rows=14.00 loops=1)
+   Sort Key: price
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=8 read=8 written=1
+   ->  Bitmap Heap Scan on products  (cost=4.44..50.76 rows=12 width=51) (actual time=0.271..0.378 rows=14.00 loops=1)
+         Recheck Cond: ((seller_id = 25) AND (price >= '1000'::numeric) AND (price < '1100'::numeric) AND is_active)
+         Heap Blocks: exact=14
+         Buffers: shared hit=8 read=8 written=1
+         ->  Bitmap Index Scan on products_active_seller_price_idx  (cost=0.00..4.44 rows=12 width=0) (actual time=0.031..0.031 rows=14.00 loops=1)
+               Index Cond: ((seller_id = 25) AND (price >= '1000'::numeric) AND (price < '1100'::numeric))
+               Index Searches: 1
+               Buffers: shared read=2
+ Planning:
+   Buffers: shared hit=10
+ Planning Time: 0.148 ms
+ Execution Time: 0.394 ms
+(16 rows)
+
+                                                               QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on products  (cost=21.57..41.12 rows=5 width=45) (actual time=0.265..3.361 rows=25.00 loops=1)
+   Recheck Cond: (attributes @> '{"lab6_probe": "rare"}'::jsonb)
+   Heap Blocks: exact=25
+   Buffers: shared hit=2 read=28 written=1
+   ->  Bitmap Index Scan on products_attributes_gin_idx  (cost=0.00..21.56 rows=5 width=0) (actual time=0.034..0.034 rows=25.00 loops=1)
+         Index Cond: (attributes @> '{"lab6_probe": "rare"}'::jsonb)
+         Index Searches: 1
+         Buffers: shared hit=2 read=3
+ Planning:
+   Buffers: shared hit=5 read=7
+ Planning Time: 0.168 ms
+ Execution Time: 3.374 ms
+(12 rows)

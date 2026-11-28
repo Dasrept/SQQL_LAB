@@ -37,7 +37,7 @@ CREATE OR REPLACE FUNCTION place_order(
 )
 RETURNS BIGINT
 LANGUAGE plpgsql
-SET search_path = 'marketplace, public'
+SET search_path TO marketplace
 AS $$
 DECLARE
     v_order_id BIGINT;
@@ -86,7 +86,7 @@ CREATE OR REPLACE FUNCTION seller_revenue_for_period(
 RETURNS NUMERIC(14, 2)
 LANGUAGE plpgsql
 STABLE
-SET search_path = 'marketplace, public'
+SET search_path TO marketplace
 AS $$
 DECLARE
     v_revenue NUMERIC(14, 2);
@@ -114,7 +114,7 @@ $$;
 CREATE OR REPLACE FUNCTION audit_product_price_change()
 RETURNS TRIGGER
 LANGUAGE plpgsql
-SET search_path = 'marketplace, public'
+SET search_path TO marketplace
 AS $$
 BEGIN
     IF OLD.price IS DISTINCT FROM NEW.price THEN
@@ -136,7 +136,7 @@ EXECUTE FUNCTION audit_product_price_change();
 CREATE OR REPLACE FUNCTION refresh_product_rating(p_product_id BIGINT)
 RETURNS VOID
 LANGUAGE plpgsql
-SET search_path = 'marketplace, public'
+SET search_path TO marketplace
 AS $$
 BEGIN
     UPDATE products AS p
@@ -156,7 +156,7 @@ $$;
 CREATE OR REPLACE FUNCTION maintain_product_rating()
 RETURNS TRIGGER
 LANGUAGE plpgsql
-SET search_path = 'marketplace, public'
+SET search_path TO marketplace
 AS $$
 BEGIN
     IF TG_OP = 'INSERT' THEN

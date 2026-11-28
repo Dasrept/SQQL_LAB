@@ -1,0 +1,14 @@
+ stock_before_order
+--------------------
+                 49
+(1 row)
+
+ created_order_id
+------------------
+             1501
+(1 row)
+
+ order_id | user_id | total_amount | product_id | ordered_quantity | remaining_stock
+----------+---------+--------------+------------+------------------+-----------------
+     1501 |     101 |      3740.00 |       2000 |                1 |              48
+(1 row)

@@ -13,6 +13,7 @@
 - `04_failed_transaction_demo.psql` — намеренно неуспешный заказ и явный `ROLLBACK`; запускается через `psql`, который продолжает работу после ожидаемой ошибки.
 - `05_trigger_demonstration.sql` — смена цены и отзыв для показа работы триггеров.
 - `06_validation_queries.sql` — запросы для просмотра выручки, журнала и сохранённых рейтингов.
+- `successful_transaction_results.txt`, `rollback_results.txt`, `trigger_results.txt` — фактические результаты прогона на PostgreSQL 18.
 - `report.md` — краткий отчёт с обоснованием размещения логики и выводом.
 
 ## Как запускать
