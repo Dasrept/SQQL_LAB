@@ -1,0 +1,25 @@
+                                                             QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------------------
+ Insert on lab6_insert_without_indexes  (cost=0.00..700.00 rows=0 width=0) (actual time=33.013..33.014 rows=0.00 loops=1)
+   Buffers: local hit=20542 dirtied=274 written=276
+   ->  Function Scan on generate_series g  (cost=0.00..700.00 rows=20000 width=44) (actual time=0.847..22.190 rows=20000.00 loops=1)
+ Planning:
+   Buffers: shared hit=9 read=6 written=3
+ Planning Time: 0.239 ms
+ Execution Time: 33.368 ms
+(7 rows)
+
+                                                             QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------------------
+ Insert on lab6_insert_with_indexes  (cost=0.00..700.00 rows=0 width=0) (actual time=145.017..145.018 rows=0.00 loops=1)
+   Buffers: shared hit=24 read=3 written=1, local hit=100450 read=1 dirtied=695 written=696
+   ->  Function Scan on generate_series g  (cost=0.00..700.00 rows=20000 width=44) (actual time=0.750..29.693 rows=20000.00 loops=1)
+ Planning Time: 0.063 ms
+ Execution Time: 145.153 ms
+(5 rows)
+
+     table_name      | inserted_rows
+---------------------+---------------
+ without indexes     |         20000
+ with B-tree and GIN |         20000
+(2 rows)

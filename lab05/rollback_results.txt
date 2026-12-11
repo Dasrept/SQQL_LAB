@@ -1,0 +1,19 @@
+ stock_before
+--------------
+           49
+(1 row)
+
+ orders_before_failure
+-----------------------
+                  1501
+(1 row)
+
+ stock_after_rollback
+----------------------
+                   49
+(1 row)
+
+ orders_after_rollback
+-----------------------
+                  1501
+(1 row)
